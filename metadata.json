@@ -1,0 +1,52 @@
+{
+  "project_name": "Steel Price Forecasting",
+  "target": "HRC_Steel_PPI",
+  "selected_model": "Linear Regression",
+  "model_type": "sklearn",
+  "selection_metric": "RMSE",
+  "selection_rule": "Lowest RMSE on chronological 20% hold-out test dataset",
+  "train_test_split": "80% train / 20% test; chronological; no shuffle",
+  "training_data_start": "2015-04-01",
+  "training_data_end": "2026-10-01",
+  "last_observed_month": "2026-10-01",
+  "base_features": [
+    "HRC_Steel_PPI",
+    "Iron_Ore_USD",
+    "Coking_Coal_USD",
+    "Nat_Gas_USD",
+    "INR_USD"
+  ],
+  "lags": [
+    3,
+    2,
+    1
+  ],
+  "feature_columns": [
+    "HRC_Steel_PPI_lag3",
+    "Iron_Ore_USD_lag3",
+    "Coking_Coal_USD_lag3",
+    "Nat_Gas_USD_lag3",
+    "INR_USD_lag3",
+    "HRC_Steel_PPI_lag2",
+    "Iron_Ore_USD_lag2",
+    "Coking_Coal_USD_lag2",
+    "Nat_Gas_USD_lag2",
+    "INR_USD_lag2",
+    "HRC_Steel_PPI_lag1",
+    "Iron_Ore_USD_lag1",
+    "Coking_Coal_USD_lag1",
+    "Nat_Gas_USD_lag1",
+    "INR_USD_lag1"
+  ],
+  "test_metrics": {
+    "MSE": 52.81928194194852,
+    "RMSE": 7.267687523686507,
+    "MAE": 5.828999074671052,
+    "MAPE (%)": 2.056954202304843,
+    "MSRE (%)": 0.0648645046505039,
+    "R2": 0.8657559522264037
+  },
+  "forecast_horizon_default": 6,
+  "baseline_assumption": "Future input drivers held at latest observed values",
+  "target_description": "HRC Steel PPI proxy; not direct Indian steel selling price"
+}
